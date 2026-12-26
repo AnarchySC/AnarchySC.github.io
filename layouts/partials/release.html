@@ -1,0 +1,19 @@
+{{- /* Album header block. Context: the album page. */ -}}
+<a class="release-cover" href="{{ .RelPermalink }}">
+  <img src="{{ .Params.image | relURL }}" alt="{{ .Title }} by {{ .Params.artist }}, cover art" width="1000" height="1000">
+</a>
+<div class="release-body">
+  <span class="release-label">// {{ with .Params.game }}Soundtrack to {{ . }}{{ else }}New Album{{ end }} &middot; Out Now</span>
+  <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+  <p class="release-artist">{{ .Params.artist }}</p>
+  <p class="release-meta">{{ len .Params.tracks }} tracks &middot; {{ .Params.runtime }} &middot; {{ .Params.genre }}</p>
+  <div class="release-links">
+    <a class="release-btn" href="{{ .Params.spotify }}" target="_blank" rel="noopener">Spotify</a>
+    <a class="release-btn" href="{{ .Params.apple }}" target="_blank" rel="noopener">Apple Music</a>
+    {{- if .Scratch.Get "onAlbumPage" }}
+    <a class="release-btn release-btn-alt" href="{{ .Params.hyperfollow }}" target="_blank" rel="noopener">All Links &rarr;</a>
+    {{- else }}
+    <a class="release-btn release-btn-alt" href="{{ .RelPermalink }}">Track List &rarr;</a>
+    {{- end }}
+  </div>
+</div>

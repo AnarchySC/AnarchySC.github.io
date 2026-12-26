@@ -1,0 +1,19 @@
+{{ define "main" }}
+<div class="container">
+  <div class="page-header">
+    <span class="page-label">Records</span>
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p>{{ . }}</p>{{ end }}
+    <div class="tri-divider page-divider">
+      <span class="d-blue"></span>
+      <span class="d-orange"></span>
+      <span class="d-gold"></span>
+    </div>
+  </div>
+  {{- range .Pages.ByDate.Reverse }}
+  <section class="release">
+    {{ partial "release.html" . }}
+  </section>
+  {{- end }}
+</div>
+{{ end }}

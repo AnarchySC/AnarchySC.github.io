@@ -27,6 +27,9 @@ menu:
     - name: "Videos"
       url: "/videos/"
       weight: 3
+    - name: "Music"
+      url: "/music/"
+      weight: 4
 
 buildDrafts: false
 buildFuture: false

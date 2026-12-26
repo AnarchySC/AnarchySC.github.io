@@ -417,6 +417,190 @@ main { flex: 1; }
   margin: 0 auto 3rem;
 }
 
+/* ─── Release banner (Landing) ──────────────────────────────────────────── */
+.release {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2.5rem;
+  max-width: 900px;
+  margin: 0 auto 5rem;
+  padding: 1.5rem;
+  background: linear-gradient(120deg, rgba(255, 45, 123, 0.10), rgba(0, 212, 255, 0.05) 70%, transparent);
+  border: 1px solid rgba(255, 45, 123, 0.45);
+  box-shadow: 0 0 25px rgba(255, 45, 123, 0.25), inset 0 0 30px rgba(255, 45, 123, 0.06);
+}
+
+.release-cover {
+  flex: 0 0 260px;
+  display: block;
+  line-height: 0;
+  border: 1px solid rgba(255, 45, 123, 0.5);
+  box-shadow: 0 0 30px rgba(255, 45, 123, 0.35);
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.release-cover:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 45px rgba(255, 45, 123, 0.6);
+}
+
+.release-cover img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.release-body { flex: 1 1 300px; min-width: 0; }
+
+.release-meta {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: -1rem 0 1.75rem;
+}
+
+.release-tracks {
+  flex: 1 1 100%;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 45, 123, 0.25);
+}
+
+.release-track {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  column-gap: 0.5rem;
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+}
+
+.release-track img {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: 0.6rem;
+  border: 1px solid rgba(255, 45, 123, 0.3);
+}
+
+.track-num { color: var(--neon-pink); }
+.track-title { color: var(--text); min-width: 0; overflow-wrap: break-word; }
+.track-time { color: var(--text-muted); }
+
+.release-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--neon-pink);
+  text-shadow: 0 0 12px rgba(255, 45, 123, 0.6);
+  margin-bottom: 1rem;
+}
+
+.release h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+  font-weight: 500;
+  line-height: 1.05;
+  color: var(--text);
+  text-shadow: 0 0 25px rgba(255, 45, 123, 0.45);
+  margin-bottom: 0.5rem;
+}
+
+.release h2 a { color: inherit; text-decoration: none; }
+
+.release-page { margin-top: 7rem; }
+
+.release-player {
+  flex: 1 1 100%;
+  width: 100%;
+  border: 0;
+}
+
+.release-notes { flex: 1 1 100%; }
+
+.release-game {
+  flex: 1 1 100%;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 45, 123, 0.25);
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.release-game strong { color: var(--text); }
+.release-game a { color: var(--neon-pink); text-decoration: none; }
+.release-game a:hover { text-shadow: 0 0 12px rgba(255, 45, 123, 0.7); }
+
+.post-body iframe { width: 100%; border: 0; margin: 1.5rem 0; }
+
+.release-artist {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+  margin-bottom: 1.75rem;
+}
+
+.release-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.release-btn {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.7rem 1.1rem;
+  color: var(--bg);
+  background: var(--neon-pink);
+  border: 1px solid var(--neon-pink);
+  box-shadow: 0 0 15px rgba(255, 45, 123, 0.45);
+  transition: box-shadow 0.25s, background 0.25s, color 0.25s;
+}
+
+.release-btn:hover {
+  background: #ff5c99;
+  box-shadow: 0 0 28px rgba(255, 45, 123, 0.8);
+}
+
+.release-btn-alt {
+  color: var(--neon-pink);
+  background: transparent;
+}
+
+.release-btn-alt:hover {
+  color: var(--bg);
+  background: var(--neon-pink);
+}
+
+@media (max-width: 768px) {
+  .release {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.5rem;
+    margin-bottom: 3.5rem;
+  }
+  .release-cover { flex: none; width: min(100%, 320px); }
+  .release-links { justify-content: center; }
+  .release-body { flex: none; width: 100%; }
+  .release-tracks { grid-template-columns: repeat(2, 1fr); text-align: left; }
+  .track-time { display: none; }
+}
+
 /* ─── Section Tiles (Landing) — Holographic Beam Projections ────────────── */
 .section-tiles {
   display: grid;

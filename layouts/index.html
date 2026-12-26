@@ -6,6 +6,12 @@
     <p class="tagline">Building things that should exist.</p>
   </section>
 
+  {{- with .Site.GetPage "/music/chrome-addled-brain" }}
+  <section class="release" aria-label="New music release">
+    {{ partial "release.html" . }}
+  </section>
+  {{- end }}
+
   <section class="section-tiles">
     <a href="{{ "projects/" | relURL }}" class="section-tile">
       <span class="tile-label">01 // Builds</span>

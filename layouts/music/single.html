@@ -1,0 +1,25 @@
+{{ define "main" }}
+{{ .Scratch.Set "onAlbumPage" true }}
+<div class="container">
+  <section class="release release-page">
+    {{ partial "release.html" . }}
+    {{- with .Params.spotify_id }}
+    <iframe class="release-player" src="https://open.spotify.com/embed/album/{{ . }}?theme=0" title="Listen on Spotify" height="352" frameborder="0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    {{- end }}
+    <ol class="release-tracks">
+      {{- range $i, $t := .Params.tracks }}
+      <li class="release-track">
+        <img src="{{ $t.art | relURL }}" alt="" width="600" height="600" loading="lazy">
+        <span class="track-num">{{ printf "%02d" (add $i 1) }}</span>
+        <span class="track-title">{{ $t.title }}</span>
+        <span class="track-time">{{ $t.time }}</span>
+      </li>
+      {{- end }}
+    </ol>
+    {{- with .Params.game }}
+    <p class="release-game">The soundtrack to <strong>{{ . }}</strong>, the 2v2 and 5v5 shooter in development at AnarchyGames. <a href="{{ $.Params.game_url | relURL }}">Read the devlogs &rarr;</a></p>
+    {{- end }}
+    {{- with .Content }}<div class="post-body release-notes">{{ . }}</div>{{ end }}
+  </section>
+</div>
+{{ end }}

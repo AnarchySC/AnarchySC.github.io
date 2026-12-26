@@ -6,6 +6,15 @@
     <p class="tagline">Building things that should exist.</p>
   </section>
 
+  {{- with .Site.GetPage "/delirium-trigger" }}
+  <section class="teaser" aria-label="Delirium Trigger, coming soon">
+    {{ partial "game-teaser.html" . }}
+    <div class="teaser-links">
+      <a class="teaser-btn" href="{{ .RelPermalink }}">About the Game &rarr;</a>
+    </div>
+  </section>
+  {{- end }}
+
   {{- with .Site.GetPage "/music/chrome-addled-brain" }}
   <section class="release" aria-label="New music release">
     {{ partial "release.html" . }}

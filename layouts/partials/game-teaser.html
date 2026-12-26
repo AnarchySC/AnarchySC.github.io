@@ -1,0 +1,12 @@
+{{- /* Delirium Trigger teaser. Context: the game page. */ -}}
+<span class="teaser-label">// Coming Soon</span>
+{{- with .Params.banner }}
+<a class="teaser-art" href="{{ $.RelPermalink }}"><img src="{{ . | relURL }}" alt="{{ $.Title }}. Coming soon."></a>
+{{- else }}
+{{- if $.Scratch.Get "onGamePage" }}
+<h1 class="teaser-title"><a href="{{ $.RelPermalink }}">Delirium <span>Trigger</span></a></h1>
+{{- else }}
+<h2 class="teaser-title"><a href="{{ $.RelPermalink }}">Delirium <span>Trigger</span></a></h2>
+{{- end }}
+{{- end }}
+<p class="teaser-pitch">{{ .Params.pitch }}</p>

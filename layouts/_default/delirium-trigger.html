@@ -1,0 +1,37 @@
+{{ define "main" }}
+{{ .Scratch.Set "onGamePage" true }}
+<div class="container">
+  <section class="teaser teaser-page">
+    {{ partial "game-teaser.html" . }}
+  </section>
+
+  <section class="teaser-features">
+    {{- range .Params.features }}
+    <div class="teaser-feature">
+      <span class="feature-label">{{ .label }}</span>
+      <h3>{{ .title }}</h3>
+      <p>{{ .text }}</p>
+    </div>
+    {{- end }}
+  </section>
+
+  {{- with .Site.GetPage "/music/chrome-addled-brain" }}
+  <section class="release">
+    {{ partial "release.html" . }}
+  </section>
+  {{- end }}
+
+  <section class="teaser-devlogs">
+    <span class="teaser-label">// Devlogs</span>
+    <p class="teaser-note">Written while the game was still under its code name, Gunkhana.</p>
+    <div class="blog-list">
+      {{- range where (where .Site.RegularPages "Section" "blog") "Params.tags" "intersect" (slice "devlog") }}
+      <article class="blog-item">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+        <div><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3></div>
+      </article>
+      {{- end }}
+    </div>
+  </section>
+</div>
+{{ end }}

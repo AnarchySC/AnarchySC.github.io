@@ -367,7 +367,7 @@ main { flex: 1; }
 
 .hero h1 {
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 7.5vw, 7rem);
+  font-size: clamp(1.75rem, 7.5vw, 5.9rem); /* title is 10.9em wide; the container is 1052px */
   font-weight: normal;
   letter-spacing: 0.1em;
   line-height: 0.95;

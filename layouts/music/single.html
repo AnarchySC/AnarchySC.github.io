@@ -17,7 +17,7 @@
       {{- end }}
     </ol>
     {{- with .Params.game }}
-    <p class="release-game">The soundtrack to <strong>{{ . }}</strong>, the 2v2 and 5v5 shooter in development at AnarchyGames. <a href="{{ $.Params.game_url | relURL }}">Read the devlogs &rarr;</a></p>
+    <p class="release-game">The official soundtrack to <strong>{{ . }}</strong>, the 2v2 and 5v5 shooter in development at AnarchyGames. <a href="{{ $.Params.game_url | relURL }}">Read the devlogs &rarr;</a></p>
     {{- end }}
     {{- with .Content }}<div class="post-body release-notes">{{ . }}</div>{{ end }}
   </section>

@@ -1,19 +1,19 @@
 ---
-title: "Delirium Trigger Has a Soundtrack: Chrome Addled Brain"
+title: "Delirium Trigger Has an Official Soundtrack: Chrome Addled Brain"
 date: 2026-12-26
-slug: "delirium-trigger-soundtrack"
+slug: "chrome-addled-brain-official-soundtrack"
 tags: ["delirium-trigger", "gunkhana", "music"]
-description: "The game has a new name, and its soundtrack is out: Chrome Addled Brain by Minerva, nine tracks, on Spotify and Apple Music."
+description: "The game has its official name, and its official soundtrack is out: Chrome Addled Brain by Minerva, an album about corruption, revolt, and freedom."
 image: "music/chrome-addled-brain.jpg"
 ---
 
 Two pieces of news.
 
-First, the game has a new name. It started life as "gunfight", spent a while as Gunkhana, and is now **Delirium Trigger**. The devlogs keep their old titles, because that is what it was called when they were written.
+First, the game has its official name. "gunfight" and Gunkhana were code names. It is now **Delirium Trigger**. The devlogs keep their old titles, because that is what it was called when they were written.
 
-Second, the soundtrack is out. **Chrome Addled Brain** by Minerva was released on December 24: nine tracks, 41 minutes, metal.
+Second, the official soundtrack is out. **Chrome Addled Brain** by Minerva was released on December 24. It is an album about corruption, revolt, and freedom: nine tracks, 41 minutes, metal.
 
-[![Chrome Addled Brain by Minerva, cover art](/music/chrome-addled-brain.jpg)](/music/chrome-addled-brain/)
+[![Introducing Minerva: Chrome Addled Brain. The official Delirium Trigger soundtrack.](/music/chrome-addled-brain-banner.jpg)](/music/chrome-addled-brain/)
 
 ## Listen
 

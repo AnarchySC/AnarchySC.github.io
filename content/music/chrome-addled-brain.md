@@ -1,9 +1,11 @@
 ---
 title: "Chrome Addled Brain"
-description: "Chrome Addled Brain by Minerva: the soundtrack to Delirium Trigger. 9 tracks, out now."
+description: "Chrome Addled Brain by Minerva: the official Delirium Trigger soundtrack. An album about corruption, revolt, and freedom."
 date: 2026-12-24
 artist: "Minerva"
 game: "Delirium Trigger"
+tagline: "An album about corruption, revolt, and freedom."
+banner: "music/chrome-addled-brain-banner.jpg"
 game_url: "/tags/gunkhana/"
 genre: "Metal"
 runtime: "41 min"

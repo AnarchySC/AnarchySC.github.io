@@ -5,7 +5,7 @@
 {{- end }}
 <a class="teaser-art" href="{{ .RelPermalink }}">
   <picture>
-    <source media="(max-width: 768px)" srcset="{{ .Params.image | relURL }}">
+    <source media="(max-width: 768px)" srcset="{{ .Params.square | relURL }}">
     <img src="{{ .Params.banner | relURL }}" alt="{{ .Title }} key art: the title over a crowd in revolt, with five of the game's characters." width="2172" height="724">
   </picture>
 </a>

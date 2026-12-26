@@ -549,6 +549,31 @@ main { flex: 1; overflow-x: clip; } /* glows fade out at the window edge and nev
 
 .teaser-feature p { font-size: 0.9rem; color: var(--text-muted); }
 
+.teaser-posters {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 4rem;
+}
+
+.teaser-posters a {
+  display: block;
+  line-height: 0;
+  border: 1px solid var(--border-glow);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.teaser-posters a:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 30px rgba(250, 163, 7, 0.35);
+}
+
+.teaser-posters img { width: 100%; height: auto; display: block; }
+
+@media (max-width: 900px) {
+  .teaser-posters { grid-template-columns: repeat(2, 1fr); }
+}
+
 .teaser-devlogs { margin-bottom: 6rem; }
 .teaser-devlogs .teaser-label { text-align: left; animation: none; margin-bottom: 0.5rem; }
 .teaser-note { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem; }

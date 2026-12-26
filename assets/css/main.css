@@ -462,7 +462,26 @@ main { flex: 1; overflow-x: clip; } /* glows fade out at the window edge and nev
     0 0 110px rgba(255, 45, 123, 0.2);
 }
 
-.teaser-art { display: block; line-height: 0; margin-bottom: 1.5rem; }
+.teaser-art {
+  display: block;
+  line-height: 0;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(250, 163, 7, 0.45);
+  box-shadow: 0 0 30px rgba(250, 163, 7, 0.25);
+  transition: box-shadow 0.3s;
+}
+
+.teaser-art:hover { box-shadow: 0 0 45px rgba(250, 163, 7, 0.55); }
+
+/* the key art carries the title; keep a real heading for readers and search */
+.teaser-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .teaser-art img { width: 100%; height: auto; display: block; }
 
 .teaser-pitch {

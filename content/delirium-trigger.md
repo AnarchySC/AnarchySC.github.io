@@ -4,8 +4,8 @@ description: "Delirium Trigger: a first-person parkour shooter from AnarchyGames
 url: "/delirium-trigger/"
 layout: "delirium-trigger"
 pitch: "A first-person parkour shooter. 2v2 rounds, 5v5 team deathmatch."
-# banner: "delirium-trigger/banner.jpg"   # wide key art; the page shows the type-only title until this is set
-# image: "delirium-trigger/share.jpg"     # share preview picture
+banner: "delirium-trigger/banner.jpg"
+image: "delirium-trigger/share.jpg"
 features:
   - label: "2v2"
     title: "Rounds"

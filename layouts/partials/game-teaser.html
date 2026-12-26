@@ -1,12 +1,12 @@
-{{- /* Delirium Trigger teaser. Context: the game page. */ -}}
+{{- /* Delirium Trigger teaser. Context: the game page. Wide key art on desktop, the squarer share picture on phones. */ -}}
 <span class="teaser-label">// Coming Soon</span>
-{{- with .Params.banner }}
-<a class="teaser-art" href="{{ $.RelPermalink }}"><img src="{{ . | relURL }}" alt="{{ $.Title }}. Coming soon."></a>
-{{- else }}
 {{- if $.Scratch.Get "onGamePage" }}
-<h1 class="teaser-title"><a href="{{ $.RelPermalink }}">Delirium <span>Trigger</span></a></h1>
-{{- else }}
-<h2 class="teaser-title"><a href="{{ $.RelPermalink }}">Delirium <span>Trigger</span></a></h2>
+<h1 class="teaser-heading">{{ .Title }}</h1>
 {{- end }}
-{{- end }}
+<a class="teaser-art" href="{{ .RelPermalink }}">
+  <picture>
+    <source media="(max-width: 768px)" srcset="{{ .Params.image | relURL }}">
+    <img src="{{ .Params.banner | relURL }}" alt="{{ .Title }} key art: the title over a crowd in revolt, with five of the game's characters." width="2172" height="724">
+  </picture>
+</a>
 <p class="teaser-pitch">{{ .Params.pitch }}</p>

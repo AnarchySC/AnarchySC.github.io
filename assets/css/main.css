@@ -322,7 +322,7 @@ img {
 }
 
 /* ─── Main + Container ──────────────────────────────────────────────────── */
-main { flex: 1; }
+main { flex: 1; overflow-x: clip; } /* glows fade out at the window edge and never cause sideways scroll */
 
 .container {
   max-width: var(--max-width);
@@ -335,7 +335,6 @@ main { flex: 1; }
   padding: 8.5rem 0 3rem;
   text-align: center;
   position: relative;
-  overflow-x: clip; /* keep the haze from causing sideways scroll */
 }
 
 /* Atmospheric haze behind hero */

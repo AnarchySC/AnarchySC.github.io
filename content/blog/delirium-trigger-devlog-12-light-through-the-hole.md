@@ -1,7 +1,6 @@
 ---
 title: "Delirium Trigger Devlog 12: Light Through the Hole in the Roof"
 date: 2026-12-27
-draft: true
 tags: ["delirium-trigger", "devlog", "lighting", "maps"]
 description: "A lighting pass on six maps: sun rays that cost less than the fakes they replaced, puddles like spilt milk, and one very strange tree."
 image: "blog/delirium-trigger/light-pilgrim-rays.jpg"

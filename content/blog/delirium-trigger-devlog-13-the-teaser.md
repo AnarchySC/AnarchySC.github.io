@@ -1,7 +1,6 @@
 ---
 title: "Delirium Trigger Devlog 13: Four Cuts of a Teaser"
 date: 2026-12-27
-draft: true
 tags: ["delirium-trigger", "devlog", "trailer", "music"]
 description: "A teaser trailer filmed inside the game: putty faces, a broken dress, and why you never cut a song in the middle."
 image: "delirium-trigger/teaser-poster.jpg"

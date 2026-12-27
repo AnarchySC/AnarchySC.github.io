@@ -1,7 +1,6 @@
 ---
 title: "Delirium Trigger Devlog 11: Walk Every Map and Tell Me What's Wrong"
 date: 2026-12-27
-draft: true
 tags: ["delirium-trigger", "devlog", "maps"]
 description: "An audit of all six arenas: dead ends, a ladder almost nobody could climb, and the day the robot decided my plants were a bug."
 ---

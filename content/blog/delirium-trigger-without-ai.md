@@ -1,7 +1,6 @@
 ---
 title: "Without AI, This Game Would Never Have Been Made"
 date: 2026-12-27
-draft: true
 tags: ["delirium-trigger", "kickstarter"]
 description: "How Delirium Trigger got built by one person with no budget, how close it is, and why the next step is paying human artists."
 image: "delirium-trigger/share.jpg"
@@ -45,7 +44,5 @@ I would rather pay people. I want to redo the characters, the art, the sound eff
 ## The Kickstarter
 
 That is what the Kickstarter is for. Not to find out whether the game can be made. It has been made. The money goes to human artists, to replace what AI stood in for.
-
-[KICKSTARTER LINK AND DATE GO HERE]
 
 Delirium Trigger is coming soon to Steam.

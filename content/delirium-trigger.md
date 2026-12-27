@@ -8,6 +8,7 @@ banner: "delirium-trigger/banner.jpg"
 image: "delirium-trigger/share.jpg"
 square: "delirium-trigger/square.jpg"
 trailer: "delirium-trigger/teaser.mp4"
+trailer_youtube: "VQAHS6dLmoc"
 trailer_poster: "delirium-trigger/teaser-poster.jpg"
 posters:
   - { src: "delirium-trigger/poster-01.jpg", alt: "A hooded figure in a gas mask holds a finger to the mask, seen through a gap in a door under a security camera." }

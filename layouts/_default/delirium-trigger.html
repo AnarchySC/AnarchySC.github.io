@@ -8,9 +8,15 @@
   {{- with .Params.trailer }}
   <section class="teaser-trailer" id="teaser">
     <span class="teaser-label">// Teaser Trailer</span>
+    {{- with $.Params.trailer_youtube }}
+    <div class="teaser-embed">
+      <iframe src="https://www.youtube-nocookie.com/embed/{{ . }}?rel=0" title="Delirium Trigger | Official Teaser Trailer" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    {{- else }}
     <video controls playsinline preload="none" poster="{{ $.Params.trailer_poster | relURL }}" width="1920" height="1080">
       <source src="{{ . | relURL }}" type="video/mp4">
     </video>
+    {{- end }}
   </section>
   {{- end }}
 

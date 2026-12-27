@@ -5,6 +5,15 @@
     {{ partial "game-teaser.html" . }}
   </section>
 
+  {{- with .Params.trailer }}
+  <section class="teaser-trailer" id="teaser">
+    <span class="teaser-label">// Teaser Trailer</span>
+    <video controls playsinline preload="none" poster="{{ $.Params.trailer_poster | relURL }}" width="1920" height="1080">
+      <source src="{{ . | relURL }}" type="video/mp4">
+    </video>
+  </section>
+  {{- end }}
+
   <section class="teaser-features">
     {{- range .Params.features }}
     <div class="teaser-feature">

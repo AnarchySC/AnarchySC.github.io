@@ -7,6 +7,8 @@ pitch: "A first-person parkour shooter. 2v2 rounds, 5v5 team deathmatch."
 banner: "delirium-trigger/banner.jpg"
 image: "delirium-trigger/share.jpg"
 square: "delirium-trigger/square.jpg"
+trailer: "delirium-trigger/teaser.mp4"
+trailer_poster: "delirium-trigger/teaser-poster.jpg"
 posters:
   - { src: "delirium-trigger/poster-01.jpg", alt: "A hooded figure in a gas mask holds a finger to the mask, seen through a gap in a door under a security camera." }
   - { src: "delirium-trigger/poster-02.jpg", alt: "A figure with a television for a head sits on a radio tower above a city in the clouds, a ringed planet behind." }

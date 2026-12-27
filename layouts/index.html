@@ -10,6 +10,9 @@
   <section class="teaser" aria-label="Delirium Trigger, coming soon">
     {{ partial "game-teaser.html" . }}
     <div class="teaser-links">
+      {{- if .Params.trailer }}
+      <a class="teaser-btn" href="{{ .RelPermalink }}#teaser">Watch the Teaser</a>
+      {{- end }}
       <a class="teaser-btn" href="{{ .RelPermalink }}">About the Game &rarr;</a>
     </div>
   </section>

@@ -7,14 +7,14 @@
 </a>
 <div class="release-body">
   <span class="release-label">// The Official {{ .Params.game }} Soundtrack &middot; Out Now</span>
-  {{ if .Scratch.Get "onAlbumPage" }}<h1 class="release-title">{{ .Title }} <span>by {{ .Params.artist }}</span></h1>{{ else }}<h2 class="release-title"><a href="{{ .RelPermalink }}">{{ .Title }} <span>by {{ .Params.artist }}</span></a></h2>{{ end }}
+  {{ if eq page.RelPermalink .RelPermalink }}<h1 class="release-title">{{ .Title }} <span>by {{ .Params.artist }}</span></h1>{{ else }}<h2 class="release-title"><a href="{{ .RelPermalink }}">{{ .Title }} <span>by {{ .Params.artist }}</span></a></h2>{{ end }}
   <p class="release-tagline">{{ .Params.tagline }}</p>
   <p class="release-meta">{{ len .Params.tracks }} tracks &middot; {{ .Params.runtime }} &middot; {{ .Params.genre }}</p>
 </div>
 <div class="release-links">
   <a class="release-btn" href="{{ .Params.spotify }}" target="_blank" rel="noopener">Spotify</a>
   <a class="release-btn" href="{{ .Params.apple }}" target="_blank" rel="noopener">Apple Music</a>
-  {{- if .Scratch.Get "onAlbumPage" }}
+  {{- if eq page.RelPermalink .RelPermalink }}
   <a class="release-btn release-btn-alt" href="{{ .Params.hyperfollow }}" target="_blank" rel="noopener">All Links &rarr;</a>
   {{- else }}
   <a class="release-btn release-btn-alt" href="{{ .RelPermalink }}">Track List &rarr;</a>

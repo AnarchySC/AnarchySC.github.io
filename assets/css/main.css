@@ -1549,6 +1549,45 @@ a.project-card {
   text-shadow: 0 0 6px rgba(0, 212, 255, 0.2);
 }
 
+/* A video that plays on the page: no flicker or scanlines over it. */
+.video-tape {
+  margin: 0;
+  grid-column: 1 / -1;
+}
+
+.video-screen {
+  aspect-ratio: 16/9;
+  background: #05080e;
+  border: 1px solid rgba(0, 212, 255, 0.25);
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.12);
+}
+
+.video-screen iframe,
+.video-screen video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-tape--tall {
+  width: 100%;
+  max-width: 400px;
+  justify-self: center;
+}
+
+.video-tape--tall .video-screen { aspect-ratio: 9/16; }
+
+.video-tape h3 { color: rgba(255, 255, 255, 0.9); }
+
+.video-length {
+  margin-left: 0.75rem;
+  font-family: var(--font-mono);
+  color: rgba(250, 163, 7, 0.9);
+  font-size: 0.563rem;
+  letter-spacing: 0.08em;
+}
+
 /* ─── Single Post ───────────────────────────────────────────────────────── */
 .post-content {
   max-width: 680px;

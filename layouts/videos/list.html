@@ -13,6 +13,23 @@
 
   <div class="video-grid">
     {{- range .Pages.ByDate.Reverse }}
+    {{- if or .Params.youtube_id .Params.file }}
+    <figure class="video-tape{{ if .Params.vertical }} video-tape--tall{{ end }}">
+      <div class="video-screen">
+        {{- if .Params.youtube_id }}
+        <iframe src="https://www.youtube-nocookie.com/embed/{{ .Params.youtube_id }}?rel=0" title="{{ .Title }}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        {{- else }}
+        <video controls playsinline preload="none" poster="{{ .Params.poster | relURL }}" aria-label="{{ .Title }}">
+          <source src="{{ .Params.file | relURL }}" type="video/mp4">
+        </video>
+        {{- end }}
+      </div>
+      <figcaption class="video-info">
+        <h3>{{ .Title }}</h3>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>{{ with .Params.duration }} <span class="video-length">{{ . }}</span>{{ end }}
+      </figcaption>
+    </figure>
+    {{- else }}
     <div class="video-card">
       <div class="video-thumb">
         {{- with .Params.thumbnail }}
@@ -29,6 +46,7 @@
         <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
       </div>
     </div>
+    {{- end }}
     {{- else }}
     <div class="empty-state">
       <div class="icon">&mdash;</div>

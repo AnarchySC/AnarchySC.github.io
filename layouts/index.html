@@ -18,6 +18,8 @@
   </section>
   {{- end }}
 
+  {{ partial "game-signup.html" . }}
+
   {{- with .Site.GetPage "/music/chrome-addled-brain" }}
   <section class="release" aria-label="New music release">
     {{ partial "release.html" . }}

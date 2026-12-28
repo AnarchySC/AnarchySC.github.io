@@ -513,6 +513,44 @@ main { flex: 1; overflow-x: clip; } /* glows fade out at the window edge and nev
   box-shadow: 0 0 28px rgba(250, 163, 7, 0.7);
 }
 
+/* ─── Game signup — a hologram, like the magazine's side ads ─────────── */
+.signup { position: relative; max-width: 720px; margin: 4rem auto; padding: 3rem 2rem 2.25rem; text-align: center; scroll-margin-top: 5rem; }
+.signup-field { position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(38, 104, 170, 0.72) 0%, rgba(28, 74, 124, 0.58) 42%, rgba(16, 44, 76, 0.42) 75%, rgba(10, 28, 50, 0.3) 100%);
+  box-shadow: inset 0 0 40px rgba(0, 212, 255, 0.22), inset 0 -2px 0 rgba(0, 212, 255, 0.55);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 16%); mask-image: linear-gradient(to bottom, transparent 0%, #000 16%);
+  animation: signup-flicker 0.15s infinite; }
+.signup-field::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 0%, rgba(0, 255, 255, 0.14) 45%, rgba(255, 0, 100, 0.14) 55%, transparent 100%); animation: signup-sweep 5s linear infinite; }
+.signup-field::after { content: ''; position: absolute; left: 0; right: 0; top: -2px; height: 2px; background: rgba(0, 255, 255, 0.6); animation: signup-line 4s linear infinite; }
+.signup::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 2; background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(0, 0, 0, 0.26) 2px 3px); -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 16%); mask-image: linear-gradient(to bottom, transparent 0%, #000 16%); }
+.signup-inner { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
+.signup-badge { font-family: 'Noto Sans JP', 'Noto Sans CJK JP', 'Hiragino Sans', 'Yu Gothic', sans-serif; font-size: 0.85rem; letter-spacing: 0.25em; text-indent: 0.25em; color: var(--neon-gold); text-shadow: 0 0 8px rgba(255, 208, 0, 0.6); margin-bottom: 0.75rem; }
+.signup-icon { color: var(--neon-orange); line-height: 0; margin-bottom: 0.9rem; animation: signup-icon 2s ease-in-out infinite alternate; }
+.signup h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.5rem, 5vw, 2.1rem); letter-spacing: 0.1em; line-height: 1.3; text-transform: uppercase; color: rgba(255, 255, 255, 0.96); text-shadow: 0 0 10px rgba(255, 255, 255, 0.65), -2px 0 rgba(255, 0, 100, 0.45), 2px 0 rgba(0, 255, 255, 0.45); margin-bottom: 0.6rem; }
+.signup-inner > p { color: rgba(255, 255, 255, 0.8); font-size: 1rem; line-height: 1.55; text-shadow: 0 0 6px rgba(255, 255, 255, 0.35); margin-bottom: 1.5rem; }
+.signup:focus-within .signup-field, .signup:focus-within .signup-field::before, .signup:focus-within .signup-field::after { animation-play-state: paused; }
+@keyframes signup-flicker { 0%, 100% { opacity: 0.92; } 50% { opacity: 0.97; } }
+@keyframes signup-sweep { 0%, 100% { transform: translateX(-100%) skewX(-5deg); opacity: 0; } 5% { opacity: 1; } 18% { transform: translateX(100%) skewX(-5deg); opacity: 0; } 19%, 99% { opacity: 0; } }
+@keyframes signup-line { 0%, 10% { top: -2px; opacity: 0; } 11% { opacity: 0.8; } 32% { top: 100%; opacity: 0; } 33%, 100% { top: 100%; opacity: 0; } }
+@keyframes signup-icon { from { filter: drop-shadow(0 0 5px rgba(232, 93, 4, 0.8)); } to { filter: drop-shadow(0 0 12px rgba(250, 163, 7, 0.95)); } }
+@media (prefers-reduced-motion: reduce) { .signup-field, .signup-field::before, .signup-field::after, .signup-icon { animation: none; } .signup-field::before, .signup-field::after { display: none; } }
+@media (max-width: 480px) { .signup { padding: 2.75rem 1rem 1.75rem; } .signup:not(#_) .ml-form-recaptcha { width: 237px !important; margin-left: auto; margin-right: auto; display: block; } .signup .ml-mobileButton-horizontal { margin-top: -18px; } }
+/* MailerLite brings its own light look and !important rules: put the site's look over it and hide its heading. */
+.signup .ml-embedded { min-height: 150px; }
+.signup .ml-form-embedContainer .ml-form-embedWrapper { background: transparent !important; max-width: 100% !important; width: 100% !important; }
+.signup .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody, .signup .ml-form-embedContainer .ml-form-embedWrapper .ml-form-successBody { padding: 0 !important; }
+.signup .ml-form-embedBody .ml-form-embedContent { display: none !important; }
+.signup .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow input { background: rgba(3, 12, 24, 0.72) !important; color: #fff !important; border: 1px solid rgba(0, 212, 255, 0.55) !important; box-shadow: 0 0 12px rgba(0, 212, 255, 0.2), inset 0 0 10px rgba(0, 212, 255, 0.08); border-radius: 0 !important; font-family: var(--font-body) !important; font-size: 1rem !important; line-height: 22px !important; padding: 12px 14px !important; }
+.signup .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow input::placeholder { color: rgba(200, 225, 240, 0.65) !important; opacity: 1; }
+.signup .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow input:focus { border-color: var(--neon-cyan) !important; outline: none; box-shadow: 0 0 12px rgba(0, 212, 255, 0.35); }
+.signup .ml-form-embedContainer .ml-form-embedWrapper button.primary { background: rgba(232, 93, 4, 0.28) !important; border: 1px solid var(--neon-orange) !important; border-radius: 0 !important; color: #ffd9b8 !important; text-shadow: 0 0 8px rgba(232, 93, 4, 0.9); box-shadow: 0 0 16px rgba(232, 93, 4, 0.5), inset 0 0 12px rgba(232, 93, 4, 0.25) !important; font-family: var(--font-body) !important; font-size: 1rem !important; line-height: 22px !important; padding: 12px 10px !important; }
+.signup .ml-form-embedContainer .ml-form-embedWrapper button.primary:hover { background: var(--neon-amber) !important; border-color: var(--neon-amber) !important; color: #05080e !important; }
+.signup .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow input, .signup .ml-form-embedContainer .ml-form-embedWrapper button.primary { height: 48px !important; box-sizing: border-box !important; }
+.signup:not(#_) .ml-mobileButton-horizontal button.primary { border-radius: 0 !important; }
+.signup .g-recaptcha { filter: invert(0.88) hue-rotate(180deg); }
+.signup .ml-form-recaptcha { float: none !important; display: flex; justify-content: center; clear: both; width: auto !important; }
+.signup .ml-form-successBody h4, .signup .ml-form-successBody p { color: var(--text) !important; font-family: var(--font-body) !important; text-align: center !important; }
+
 .teaser-features {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

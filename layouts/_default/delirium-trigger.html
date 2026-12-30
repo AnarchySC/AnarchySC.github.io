@@ -54,8 +54,22 @@
       {{- range .Params.about }}<p>{{ . }}</p>{{ end }}
     </section>
     <section>
+      <h2>Dance On Them</h2>
+      {{- range .Params.stunts }}<p>{{ . }}</p>{{ end }}
+    </section>
+    <section>
+      <h2>Dirty Tricks</h2>
+      <p>{{ .Params.traps_intro }}</p>
+      <dl class="store-list">{{ range .Params.traps }}<div><dt>{{ .k }}</dt><dd>{{ .v }}</dd></div>{{ end }}</dl>
+    </section>
+    <section>
       <h2>The World</h2>
       {{- range .Params.world }}<p>{{ . }}</p>{{ end }}
+    </section>
+    <section>
+      <h2>The Fighters</h2>
+      <p>{{ .Params.fighters_intro }}</p>
+      <dl class="store-list">{{ range .Params.fighters }}<div><dt>{{ .k }}</dt><dd>{{ .v }}</dd></div>{{ end }}</dl>
     </section>
     <section>
       <h2>What's In It</h2>

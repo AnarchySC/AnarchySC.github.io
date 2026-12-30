@@ -1,36 +1,67 @@
 {{ define "main" }}
-{{ .Scratch.Set "onGamePage" true }}
-<div class="container">
-  <section class="teaser teaser-page">
-    {{ partial "game-teaser.html" . }}
-  </section>
+{{- $dir := "delirium-trigger/shots/" }}
+<div class="container store">
+  <header class="store-head">
+    <span class="teaser-label">// Coming Soon</span>
+    <h1>{{ .Title }}</h1>
+    <p>A Gun Game</p>
+  </header>
 
-  {{- with .Params.trailer }}
-  <section class="teaser-trailer" id="teaser">
-    <span class="teaser-label">// Teaser Trailer</span>
-    {{- with $.Params.trailer_youtube }}
-    <div class="teaser-embed">
-      <iframe src="https://www.youtube-nocookie.com/embed/{{ . }}?rel=0" title="Delirium Trigger | Official Teaser Trailer" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <section class="store-top" aria-label="Trailer, screenshots and details">
+    <div class="store-media" id="teaser">
+      <div class="store-stage" id="store-stage">
+        <iframe src="https://www.youtube-nocookie.com/embed/{{ .Params.trailer_youtube }}?rel=0" title="Delirium Trigger | Official Teaser Trailer" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <a class="store-full" target="_blank" rel="noopener" hidden><img alt="" width="1920" height="1080"></a>
+      </div>
+      <div class="store-strip">
+        <a class="store-thumb is-on" href="https://www.youtube.com/watch?v={{ .Params.trailer_youtube }}" data-video aria-label="Play the teaser trailer" aria-current="true"><img src="{{ printf "%sthumb-teaser.jpg" $dir | relURL }}" alt="" width="320" height="180"><span class="store-play" aria-hidden="true">&#9654;</span></a>
+        {{- range .Params.shots }}
+        <a class="store-thumb" href="{{ printf "%sshot-%s.jpg" $dir .n | relURL }}" data-alt="{{ .alt }}"><img src="{{ printf "%sthumb-%s.jpg" $dir .n | relURL }}" alt="{{ .alt }}" width="320" height="180"></a>
+        {{- end }}
+      </div>
     </div>
-    {{- else }}
-    <video controls playsinline preload="none" poster="{{ $.Params.trailer_poster | relURL }}" width="1920" height="1080">
-      <source src="{{ . | relURL }}" type="video/mp4">
-    </video>
-    {{- end }}
-  </section>
-  {{- end }}
-
-  {{ partial "game-signup.html" . }}
-
-  <section class="teaser-features">
-    {{- range .Params.features }}
-    <div class="teaser-feature">
-      <span class="feature-label">{{ .label }}</span>
-      <h3>{{ .title }}</h3>
-      <p>{{ .text }}</p>
+    <div class="store-info">
+      <img class="store-capsule" src="{{ .Params.capsule | relURL }}" alt="{{ .Title }}" width="920" height="430">
+      <p class="store-short">{{ .Params.short }}</p>
+      <dl class="store-facts">
+        {{- range .Params.facts }}
+        <div><dt>{{ .k }}</dt><dd>{{ .v }}</dd></div>
+        {{- end }}
+      </dl>
+      <ul class="store-tags" aria-label="Genres">
+        {{- range .Params.genres }}<li>{{ . }}</li>{{ end -}}
+      </ul>
     </div>
-    {{- end }}
   </section>
+
+  <section class="store-wish" id="updates" aria-label="Wishlist">
+    <div class="store-wish-bar">
+      <div>
+        <h2>Wishlist {{ .Title }}</h2>
+        <p>Leave your email and I'll tell you when the Steam page goes up, when the Kickstarter opens, and when you can play it.</p>
+      </div>
+      <button class="store-wish-btn" type="button" aria-expanded="false" aria-controls="wish-form" hidden>+ Wishlist</button>
+    </div>
+    <div class="signup store-form" id="wish-form">
+      <div class="ml-embedded" data-form="JdNOqc"></div>
+      <noscript><p><a href="https://preview.mailerlite.io/forms/2043859/208118282963649742/share">Sign up here</a></p></noscript>
+    </div>
+  </section>
+
+  <div class="store-body">
+    <section>
+      <h2>About This Game</h2>
+      {{- range .Params.about }}<p>{{ . }}</p>{{ end }}
+    </section>
+    <section>
+      <h2>The World</h2>
+      {{- range .Params.world }}<p>{{ . }}</p>{{ end }}
+    </section>
+    <section>
+      <h2>What's In It</h2>
+      <ul>{{ range .Params.inside }}<li>{{ . }}</li>{{ end }}</ul>
+    </section>
+  </div>
 
   {{- with .Params.posters }}
   <section class="teaser-posters">
@@ -59,4 +90,36 @@
     </div>
   </section>
 </div>
+<script>
+(function () {
+  var stage = document.getElementById('store-stage'), frame = stage.querySelector('iframe');
+  var full = stage.querySelector('.store-full'), big = full.querySelector('img'), src = frame.src;
+  var thumbs = document.querySelectorAll('.store-thumb');
+  thumbs.forEach(function (t) {
+    t.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      thumbs.forEach(function (o) { o.classList.toggle('is-on', o === t); o.removeAttribute('aria-current'); });
+      t.setAttribute('aria-current', 'true');
+      var video = t.hasAttribute('data-video');
+      frame.hidden = !video; full.hidden = video;
+      if (video) { if (!frame.src || frame.src === 'about:blank') frame.src = src; }
+      else { frame.src = 'about:blank'; big.src = t.href; big.alt = t.dataset.alt; full.href = t.href; }
+    });
+  });
+  // The form opens in the page, not in a popup: its captcha would sit behind one.
+  var btn = document.querySelector('.store-wish-btn'), form = document.getElementById('wish-form');
+  function show(on, focus) {
+    form.hidden = !on; btn.setAttribute('aria-expanded', on);
+    if (on && focus) { var i = form.querySelector('input[type=email]'); if (i) i.focus(); }
+  }
+  function fromLink() { if (location.hash === '#updates') show(true, false); }
+  new MutationObserver(function () { form.querySelectorAll('button.primary').forEach(function (b) { if (b.textContent.trim() === 'Subscribe') b.textContent = 'Wishlist'; }); }).observe(form, { childList: true, subtree: true });
+  btn.hidden = false; show(false);
+  btn.addEventListener('click', function () { show(form.hidden, true); });
+  window.addEventListener('hashchange', fromLink); fromLink();
+})();
+(function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[]).push(arguments);},l=d.createElement(e),l.async=1,l.src=u,n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
+ml('account','2043859');
+</script>
 {{ end }}
